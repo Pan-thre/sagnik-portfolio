@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 🔹 Animated Gradient Background (Light Mode) */
+body {
+  background: linear-gradient(270deg, #ff6ec4, #7873f5, #4ade80, #facc15);
+  background-size: 800% 800%;
+  animation: gradientMove 20s ease infinite;
+  min-height: 100vh;
+  color: #111827; /* default text */
+}
+
+/* 🔹 Animated Gradient Background (Dark Mode) */
+.dark body {
+  background: linear-gradient(270deg, #0f172a, #1e293b, #334155, #111827);
+  background-size: 600% 600%;
+  animation: gradientMove 25s ease infinite;
+  color: #f1f5f9; /* default text in dark mode */
+}
+
+/* 🔹 Gradient Animation */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 🔹 Gradient Text Utility */
+.gradient-text {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(90deg, #22d3ee, #6366f1, #f472b6);
+  transition: all 0.3s ease;
+}
+
+/* 🔹 Glassmorphism Sections */
+.section {
+  @apply py-16 md:py-28 rounded-2xl border border-white/10 
+         bg-white/30 dark:bg-neutral-950/30 backdrop-blur-xl shadow-lg;
+  margin: 2rem auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  max-width: 95%; /* responsive for small screens */
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+/* 🔹 Glassmorphism Cards */
+.card {
+  @apply rounded-2xl p-4 md:p-6 border border-white/10 
+         bg-white/70 dark:bg-white/[0.08] backdrop-blur-md shadow-md transition-all duration-300;
+  max-width: 100%;
+}
+
+/* 🔹 Smooth Hover Effects */
+.card:hover, .btn:hover {
+  @apply scale-105 shadow-xl transition-all duration-300;
+}
+
+/* 🔹 Buttons */
+.btn {
+  @apply px-5 py-2 rounded-xl bg-blue-600 text-white font-medium shadow-md transition-all duration-300 w-full sm:w-auto;
+}
+
+.btn:hover {
+  @apply bg-blue-500 shadow-xl scale-105;
+}
+
+/* 🔹 Links */
+a {
+  @apply transition-colors duration-300 break-words;
+}
+a:hover {
+  @apply text-blue-500 dark:text-blue-400;
+}
+
+/* 🔹 Optional: Animated gradient borders for highlights */
+.animated-border {
+  border-image-slice: 1;
+  border-width: 2px;
+  border-style: solid;
+  border-image-source: linear-gradient(270deg, #ff6ec4, #7873f5, #4ade80, #facc15);
+  animation: gradientMove 20s ease infinite;
+}
+
+/* 🔹 Utilities for text */
+.text-neutral-500 {
+  color: rgba(100, 116, 139, 1);
+}
+.text-neutral-700 {
+  color: rgba(55, 65, 81, 1);
+}
+.dark .text-neutral-700 {
+  color: rgba(203, 213, 225, 1);
+}
+
+/* 🔹 Responsive Typography */
+h2, h3 {
+  word-wrap: break-word;
+}
+
+h2 {
+  @apply text-2xl sm:text-3xl md:text-3xl;
+}
+h3 {
+  @apply text-xl sm:text-xl md:text-xl;
+}
+
+p, li {
+  @apply text-sm sm:text-base;
+}
+
+/* 🔹 Responsive Grid & Flex adjustments */
+@media (max-width: 768px) {
+  .grid.md\:grid-cols-2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .flex.md\:flex-row {
+    flex-direction: column !important;
+  }
+
+  .gap-6 {
+    gap: 1rem !important;
+  }
+
+  .py-20 {
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+  }
+}
+
+/* 🔹 Mobile-friendly image & card handling */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 1rem;
+}
+
+/* 🔹 Prevent overflow on small screens */
+body, html {
+  overflow-x: hidden;
+}
